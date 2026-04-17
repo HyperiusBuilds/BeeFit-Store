@@ -17,9 +17,9 @@ function Navigation() {
     const handleScroll = () => {
       if (navRef.current) {
         if (window.scrollY > 100) {
-          navRef.current.classList.add('bg-[#0B0B0C]/90', 'backdrop-blur-md');
+          navRef.current.classList.add('bg-[#0A0A0A]/90', 'backdrop-blur-md');
         } else {
-          navRef.current.classList.remove('bg-[#0B0B0C]/90', 'backdrop-blur-md');
+          navRef.current.classList.remove('bg-[#0A0A0A]/90', 'backdrop-blur-md');
         }
       }
     };
@@ -33,7 +33,7 @@ function Navigation() {
       ref={navRef}
       className="fixed top-0 left-0 right-0 z-50 px-8 py-6 flex items-center justify-between transition-all duration-300"
     >
-      <a href="#" className="text-2xl font-bold tracking-tight text-[#F6F6F6]" style={{ fontFamily: 'Sora, sans-serif' }}>
+      <a href="#" className="text-2xl font-bold tracking-tight text-[#F5F5F5]" style={{ fontFamily: 'Sora, sans-serif' }}>
         Beefit
       </a>
       
@@ -49,9 +49,9 @@ function Navigation() {
         onClick={() => setIsCartOpen(true)}
         className="relative p-2 hover:bg-white/5 rounded-full transition-colors"
       >
-        <ShoppingBag className="w-5 h-5 text-[#F6F6F6]" />
+        <ShoppingBag className="w-5 h-5 text-[#F5F5F5]" />
         {totalItems > 0 && (
-          <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#D7FF3B] text-[#0B0B0C] text-xs font-bold rounded-full flex items-center justify-center">
+          <span className="absolute -top-1 -right-1 w-5 h-5 bg-gradient-to-r from-[#FFD700] to-[#FFC107] text-[#0A0A0A] text-xs font-bold rounded-full flex items-center justify-center">
             {totalItems}
           </span>
         )}

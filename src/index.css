@@ -12,26 +12,29 @@
     --card-foreground: 0 0% 96.5%;
     --popover: 0 0% 4.7%;
     --popover-foreground: 0 0% 96.5%;
-    --primary: 76 100% 61%;
+    --primary: 45 100% 50%;
     --primary-foreground: 0 0% 4.7%;
     --secondary: 0 0% 10%;
     --secondary-foreground: 0 0% 96.5%;
     --muted: 0 0% 15%;
     --muted-foreground: 0 0% 72.5%;
-    --accent: 76 100% 61%;
+    --accent: 45 100% 50%;
     --accent-foreground: 0 0% 4.7%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 0 0% 15%;
     --input: 0 0% 15%;
-    --ring: 76 100% 61%;
+    --ring: 45 100% 50%;
     --radius: 0.5rem;
     
-    --apex-black: #0B0B0C;
-    --apex-white: #F4F4F2;
-    --apex-lime: #D7FF3B;
-    --apex-text: #F6F6F6;
-    --apex-text-secondary: #B9B9B9;
+    /* Beefit Theme - Yellow, Gold, Black & Heath Grey */
+    --bee-black: #0A0A0A;
+    --bee-gold: #FFD700;
+    --bee-yellow: #FFC107;
+    --bee-heath-grey: #8B8680;
+    --bee-light-grey: #B5B0AA;
+    --bee-text: #F5F5F5;
+    --bee-text-secondary: #A69F97;
   }
 }
 
@@ -45,7 +48,7 @@
   }
   
   body {
-    @apply bg-[#0B0B0C] text-[#F6F6F6] antialiased;
+    @apply bg-[#0A0A0A] text-[#F5F5F5] antialiased;
     font-family: 'Inter', sans-serif;
     overflow-x: hidden;
   }
@@ -86,7 +89,7 @@
     font-family: 'Inter', sans-serif;
     font-size: clamp(14px, 1.2vw, 18px);
     line-height: 1.6;
-    color: var(--apex-text-secondary);
+    color: var(--bee-text-secondary);
   }
   
   .apex-label {
@@ -106,30 +109,31 @@
   
   .apex-btn-primary {
     @apply apex-btn;
-    background-color: var(--apex-lime);
-    color: var(--apex-black);
+    background: linear-gradient(135deg, var(--bee-gold) 0%, var(--bee-yellow) 100%);
+    color: var(--bee-black);
   }
   
   .apex-btn-primary:hover {
     transform: translateY(-2px) scale(1.02);
-    box-shadow: 0 10px 40px rgba(215, 255, 59, 0.25);
+    box-shadow: 0 10px 40px rgba(255, 215, 0, 0.35);
   }
   
   .apex-btn-outline {
     @apply apex-btn;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: var(--apex-text);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    color: var(--bee-text);
   }
   
   .apex-btn-outline:hover {
-    border-color: var(--apex-lime);
-    color: var(--apex-lime);
+    border-color: var(--bee-gold);
+    color: var(--bee-gold);
+    background: rgba(255, 215, 0, 0.05);
   }
   
   .accent-bar {
     height: 3vh;
     min-height: 16px;
-    background-color: var(--apex-lime);
+    background: linear-gradient(90deg, var(--bee-gold) 0%, var(--bee-yellow) 100%);
   }
   
   .grain-overlay {
@@ -164,7 +168,8 @@
   }
   
   .product-card:hover {
-    border-color: rgba(215, 255, 59, 0.3);
+    border-color: rgba(255, 215, 0, 0.4);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.1);
   }
   
   .product-float {
@@ -179,11 +184,11 @@
   .nav-link {
     @apply relative text-sm font-medium transition-colors duration-300;
     font-family: 'Inter', sans-serif;
-    color: var(--apex-text-secondary);
+    color: var(--bee-text-secondary);
   }
   
   .nav-link:hover {
-    color: var(--apex-text);
+    color: var(--bee-gold);
   }
   
   .nav-link::after {
@@ -192,8 +197,8 @@
     bottom: -4px;
     left: 0;
     width: 0;
-    height: 1px;
-    background-color: var(--apex-lime);
+    height: 2px;
+    background: linear-gradient(90deg, var(--bee-gold) 0%, var(--bee-yellow) 100%);
     transition: width 0.3s ease;
   }
   
@@ -214,7 +219,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--apex-black);
+  background: var(--bee-black);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -228,6 +233,6 @@
 
 /* Selection styling */
 ::selection {
-  background-color: var(--apex-lime);
-  color: var(--apex-black);
+  background: linear-gradient(135deg, var(--bee-gold) 0%, var(--bee-yellow) 100%);
+  color: var(--bee-black);
 }
