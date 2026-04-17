@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "package.json", "use": "@vercel/static-build", "config": { "distDir": "dist" } },
+    { "src": "api/products.ts", "use": "@vercel/node" },
+    { "src": "api/cart.ts", "use": "@vercel/node" },
+    { "src": "api/checkout.ts", "use": "@vercel/node" },
+    { "src": "api/order/session.ts", "use": "@vercel/node" }
+  ],
+  "routes": [
+    { "src": "/api/products", "dest": "/api/products.ts" },
+    { "src": "/api/cart", "dest": "/api/cart.ts" },
+    { "src": "/api/checkout", "dest": "/api/checkout.ts" },
+    { "src": "/api/order/session", "dest": "/api/order/session.ts" },
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET,POST,PUT,DELETE,OPTIONS" },
+        { "key": "Access-Control-Allow-Headers", "value": "Content-Type, x-session-id" }
+      ]
+    }
+  ]
+}

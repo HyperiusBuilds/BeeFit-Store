@@ -1,0 +1,233 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 4.7%;
+    --foreground: 0 0% 96.5%;
+    --card: 0 0% 4.7%;
+    --card-foreground: 0 0% 96.5%;
+    --popover: 0 0% 4.7%;
+    --popover-foreground: 0 0% 96.5%;
+    --primary: 76 100% 61%;
+    --primary-foreground: 0 0% 4.7%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 96.5%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 72.5%;
+    --accent: 76 100% 61%;
+    --accent-foreground: 0 0% 4.7%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 76 100% 61%;
+    --radius: 0.5rem;
+    
+    --apex-black: #0B0B0C;
+    --apex-white: #F4F4F2;
+    --apex-lime: #D7FF3B;
+    --apex-text: #F6F6F6;
+    --apex-text-secondary: #B9B9B9;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+  
+  body {
+    @apply bg-[#0B0B0C] text-[#F6F6F6] antialiased;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Sora', sans-serif;
+  }
+  
+  .font-mono {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+}
+
+@layer components {
+  .apex-heading {
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+  }
+  
+  .apex-heading-xl {
+    font-size: clamp(44px, 6vw, 96px);
+    line-height: 0.95;
+  }
+  
+  .apex-heading-lg {
+    font-size: clamp(36px, 5vw, 72px);
+    line-height: 1;
+  }
+  
+  .apex-heading-md {
+    font-size: clamp(28px, 3.5vw, 48px);
+    line-height: 1.1;
+  }
+  
+  .apex-body {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(14px, 1.2vw, 18px);
+    line-height: 1.6;
+    color: var(--apex-text-secondary);
+  }
+  
+  .apex-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  
+  .apex-btn {
+    @apply inline-flex items-center justify-center px-8 py-4 font-semibold transition-all duration-300;
+    font-family: 'Sora', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+  }
+  
+  .apex-btn-primary {
+    @apply apex-btn;
+    background-color: var(--apex-lime);
+    color: var(--apex-black);
+  }
+  
+  .apex-btn-primary:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 10px 40px rgba(215, 255, 59, 0.25);
+  }
+  
+  .apex-btn-outline {
+    @apply apex-btn;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--apex-text);
+  }
+  
+  .apex-btn-outline:hover {
+    border-color: var(--apex-lime);
+    color: var(--apex-lime);
+  }
+  
+  .accent-bar {
+    height: 3vh;
+    min-height: 16px;
+    background-color: var(--apex-lime);
+  }
+  
+  .grain-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+  
+  .vignette-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.5) 100%);
+  }
+  
+  .section-pinned {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    will-change: transform;
+  }
+  
+  .product-card {
+    @apply relative overflow-hidden;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .product-card:hover {
+    border-color: rgba(215, 255, 59, 0.3);
+  }
+  
+  .product-float {
+    animation: productFloat 4s ease-in-out infinite;
+  }
+  
+  @keyframes productFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  
+  .nav-link {
+    @apply relative text-sm font-medium transition-colors duration-300;
+    font-family: 'Inter', sans-serif;
+    color: var(--apex-text-secondary);
+  }
+  
+  .nav-link:hover {
+    color: var(--apex-text);
+  }
+  
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--apex-lime);
+    transition: width 0.3s ease;
+  }
+  
+  .nav-link:hover::after {
+    width: 100%;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--apex-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Selection styling */
+::selection {
+  background-color: var(--apex-lime);
+  color: var(--apex-black);
+}

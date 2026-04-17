@@ -1,0 +1,94 @@
+/* App-specific styles */
+
+/* Smooth scrolling for the entire page */
+html {
+  scroll-behavior: auto;
+}
+
+/* Ensure pinned sections stack correctly */
+.section-pinned {
+  will-change: transform, opacity;
+}
+
+/* Product card hover effects */
+.product-card {
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Navigation background transition */
+nav {
+  transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+/* Cart drawer animation */
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Button ripple effect */
+.apex-btn-primary:active {
+  transform: scale(0.98);
+}
+
+/* Image loading placeholder */
+img {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Focus states for accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid #D7FF3B;
+  outline-offset: 2px;
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .product-float {
+    animation: none;
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .apex-heading-xl {
+    font-size: clamp(32px, 10vw, 44px);
+  }
+  
+  .apex-heading-lg {
+    font-size: clamp(28px, 8vw, 36px);
+  }
+  
+  .section-pinned {
+    min-height: 100svh;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .product-card {
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+  
+  .nav-link::after {
+    height: 2px;
+  }
+}
