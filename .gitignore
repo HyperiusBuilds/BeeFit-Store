@@ -42,3 +42,6 @@ coverage
 temp
 .tmp
 .cache
+
+# Videos
+public/videos/*.mp4

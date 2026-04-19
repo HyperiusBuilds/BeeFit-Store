@@ -3,7 +3,8 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ShoppingBag, X, Plus, Minus, ArrowRight, Star, Check } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
-import { products, reviews, navItems } from '@/data/products';
+import { mensProducts, womensProducts, reviews, navItems } from '@/data/products';
+import type { Product } from '@/types';
 import { CartProvider } from '@/context/CartContext';
 import './App.css';
 
@@ -320,7 +321,7 @@ function SplitStatementSection() {
   );
 }
 
-function ProductTriptychSection({ products: productList, id }: { products: typeof products; id: string }) {
+function ProductTriptychSection({ products: productList, id }: { products: Product[]; id: string }) {
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -361,12 +362,24 @@ function ProductTriptychSection({ products: productList, id }: { products: typeo
             key={product.id}
             className={`card-${index + 1} flex-1 h-full border-r border-white/5 last:border-r-0 flex flex-col`}
           >
-            <div className="flex-1 flex items-center justify-center p-8">
-              <img
-                src={product.image}
-                alt={product.name}
-                className="max-w-[70%] max-h-[60%] object-contain product-float"
-              />
+            <div className="flex-1 flex items-center justify-center p-8 overflow-hidden">
+              {product.video ? (
+                <video
+                  src={product.video}
+                  poster={product.image}
+                  muted
+                  loop
+                  playsInline
+                  autoPlay
+                  className="max-w-[70%] max-h-[60%] object-contain product-float"
+                />
+              ) : (
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="max-w-[70%] max-h-[60%] object-contain product-float"
+                />
+              )}
             </div>
             <div className={`card-content p-8 space-y-2`}>
               <h3 className="text-lg font-medium text-[#F6F6F6]" style={{ fontFamily: 'Sora, sans-serif' }}>
@@ -558,7 +571,7 @@ function ShopCollectionSection() {
     return () => ctx.revert();
   }, []);
 
-  const product = products[6]; // Performance Tee
+  const product = mensProducts[4]; // Performance Tee
 
   return (
     <section ref={sectionRef} id="collections" className="section-pinned bg-[#0B0B0C] z-[70]">
@@ -662,7 +675,7 @@ function ShopSupplementsSection() {
     return () => ctx.revert();
   }, []);
 
-  const product = products[7]; // Whey Protein
+  const product = mensProducts[0]; // Base Tee
 
   return (
     <section ref={sectionRef} id="supplements" className="section-pinned bg-[#0B0B0C] z-[110]">
@@ -982,14 +995,18 @@ function App() {
         
         <main className="relative">
           <HeroSection />
+          <VideoBlock src="/videos/Beeclips86.mp4" />
           <SplitStatementSection />
-          <ProductTriptychSection products={products.slice(0, 3)} id="shop" />
+          <ProductTriptychSection products={mensProducts.slice(0, 3)} id="mens" />
+          <VideoBlock src="/videos/Beeclips49.mp4" />
           <BrandStatementSection />
+          <ShopWomenSection />
+          <VideoBlock src="/videos/Beeclips90.mp4" />
           <LightBreakSection />
           <BackToDarkSection />
           <ShopCollectionSection />
           <MotivationSection headline="NO BAD DAYS" subline="Only excuses you outlasted." />
-          <ProductTriptychSection products={products.slice(3, 6)} id="shop-2" />
+          <ProductTriptychSection products={womensProducts.slice(0, 3)} id="shop-women" />
           <BrandStatementSection />
           <MotivationSection headline="SORE TODAY" subline="STRONG TOMORROW" />
           <ShopSupplementsSection />
@@ -1000,6 +1017,121 @@ function App() {
         </main>
       </div>
     </CartProvider>
+  );
+}
+
+function VideoBlock({ src, poster }: { src: string; poster?: string }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            video.play();
+          } else {
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section className="relative h-screen w-full overflow-hidden">
+      <video
+        ref={videoRef}
+        src={src}
+        poster={poster}
+        muted
+        loop
+        playsInline
+        className="absolute inset-0 w-full h-full object-cover"
+      />
+      <div className="absolute inset-0 bg-black/20" />
+    </section>
+  );
+}
+
+function ShopWomenSection() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const ctx = gsap.context(() => {
+      const scrollTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: '+=130%',
+          pin: true,
+          scrub: 0.6,
+        },
+      });
+
+      scrollTl
+        .fromTo('.women-headline', { x: 0, opacity: 1 }, { x: '-10vw', opacity: 0, ease: 'power2.in' }, 0.7)
+        .fromTo('.women-bar', { scaleX: 1 }, { scaleX: 0, transformOrigin: 'right', ease: 'power2.in' }, 0.7)
+        .fromTo('.women-card', { x: 0, opacity: 1 }, { x: '12vw', opacity: 0, ease: 'power2.in' }, 0.7);
+    }, section);
+
+    return () => ctx.revert();
+  }, []);
+
+  const product = womensProducts[1]; // Performance Shorts
+
+  return (
+    <section ref={sectionRef} id="womens" className="section-pinned bg-[#0B0B0C] z-[80]">
+      <div className="h-full flex items-center px-8 lg:px-[8vw]">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 w-full">
+          <div className="women-headline">
+            <h2 className="apex-heading apex-heading-lg text-[#F6F6F6]">WOMEN'S</h2>
+            <h2 className="apex-heading apex-heading-lg text-[#F6F6F6]">COLLECTION</h2>
+            <div className="women-bar accent-bar w-[38vw] mt-4" />
+            <p className="mt-6 text-[#B9B9B9] max-w-md">
+              Engineered for movement. Designed for her. Premium activewear that performs as hard as you do.
+            </p>
+          </div>
+          
+          <div className="women-card relative">
+            <div className="relative aspect-[4/5] overflow-hidden bg-[#141414] rounded-sm">
+              {product.video ? (
+                <video
+                  src={product.video}
+                  poster={product.image}
+                  muted
+                  loop
+                  playsInline
+                  autoPlay
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="w-full h-full object-cover"
+                />
+              )}
+            </div>
+            <div className="mt-4 space-y-1">
+              <h3 className="text-xl font-medium text-[#F6F6F6]" style={{ fontFamily: 'Sora, sans-serif' }}>
+                {product.name}
+              </h3>
+              <p className="text-[#B9B9B9]">${product.price}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 

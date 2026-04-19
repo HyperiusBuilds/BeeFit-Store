@@ -4,7 +4,8 @@ export interface Product {
   price: number;
   originalPrice?: number;
   image: string;
-  category: 'activewear' | 'supplements';
+  video?: string;
+  category: 'activewear' | 'supplements' | 'mens' | 'womens';
   subcategory: string;
   description: string;
   features: string[];
@@ -46,4 +47,19 @@ export interface BlogPost {
 export interface NavItem {
   label: string;
   href: string;
+}
+
+export interface WaitlistProduct {
+  id: string;
+  name: string;
+  tagline: string;
+  description: string;
+  features: string[];
+  price: number;
+  image: string;
+  logo?: string;
+  gallery?: string[];
+  flavors?: string[];
+  color: string;
+  launchDate: string;
 }
