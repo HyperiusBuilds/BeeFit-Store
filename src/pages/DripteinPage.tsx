@@ -100,7 +100,9 @@ export default function DripteinPage() {
                 Revolutionary ready-to-drink whey protein with a smooth, drip-free formula. 
                 30g of pure protein in every bottle.
               </p>
-              <div className="text-3xl font-bold text-[#FFD700]">$5 <span className="text-lg text-[#B9B9B9] font-normal">per bottle</span></div>
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#FFD700]/10 text-[#FFD700] rounded-full text-sm font-medium border border-[#FFD700]/20">
+                Coming Soon
+              </div>
             </div>
           </div>
         </div>
@@ -140,7 +142,7 @@ export default function DripteinPage() {
               { value: '30g', label: 'Protein per bottle' },
               { value: 'RTD', label: 'Ready-to-drink' },
               { value: '0g', label: 'No clumping' },
-              { value: '$5', label: 'Per bottle' },
+              { value: '3', label: 'Great flavors' },
             ].map((stat) => (
               <div key={stat.label} className="text-center p-6 bg-white/5 rounded-xl">
                 <div className="text-3xl font-bold text-[#FFD700] mb-2">{stat.value}</div>

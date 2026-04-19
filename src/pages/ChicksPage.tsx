@@ -100,7 +100,9 @@ export default function ChicksPage() {
                 Crispy, savory chicken chips packed with 20g of protein per serving. 
                 The perfect guilt-free snack for fitness enthusiasts.
               </p>
-              <div className="text-3xl font-bold text-[#D7FF3B]">$8 <span className="text-lg text-[#B9B9B9] font-normal">per pack</span></div>
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#D7FF3B]/10 text-[#D7FF3B] rounded-full text-sm font-medium border border-[#D7FF3B]/20">
+                Coming Soon
+              </div>
             </div>
           </div>
         </div>
@@ -140,7 +142,7 @@ export default function ChicksPage() {
               { value: '20g', label: 'Protein per serving' },
               { value: 'Low', label: 'Carb content' },
               { value: '100%', label: 'Gluten-free' },
-              { value: '$8', label: 'Per pack' },
+              { value: '3', label: 'Delicious flavors' },
             ].map((stat) => (
               <div key={stat.label} className="text-center p-6 bg-white/5 rounded-xl">
                 <div className="text-3xl font-bold text-[#D7FF3B] mb-2">{stat.value}</div>
